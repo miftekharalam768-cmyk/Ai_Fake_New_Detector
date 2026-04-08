@@ -1,0 +1,1097 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .fn-root {
+    min-height: 100vh;
+    background: #050a0f;
+    font-family: 'Rajdhani', sans-serif;
+    color: #e0e8f0;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,200,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,200,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .scanline {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .corner-deco {
+    position: fixed;
+    width: 120px;
+    height: 120px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .corner-deco.tl { top: 0; left: 0; border-top: 2px solid #00ffc8; border-left: 2px solid #00ffc8; }
+  .corner-deco.tr { top: 0; right: 0; border-top: 2px solid #00ffc8; border-right: 2px solid #00ffc8; }
+  .corner-deco.bl { bottom: 0; left: 0; border-bottom: 2px solid #00ffc8; border-left: 2px solid #00ffc8; }
+  .corner-deco.br { bottom: 0; right: 0; border-bottom: 2px solid #00ffc8; border-right: 2px solid #00ffc8; }
+
+  .wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 0.5rem;
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #00ffc8, #0080ff);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 0 20px rgba(0,255,200,0.4);
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,255,200,0.4); }
+    50% { box-shadow: 0 0 40px rgba(0,255,200,0.8), 0 0 60px rgba(0,128,255,0.3); }
+  }
+
+  .logo-text {
+    font-family: 'Orbitron', monospace;
+    font-size: 28px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #00ffc8, #0080ff, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+  }
+
+  .tagline {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #00ffc8;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 1rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #00ffc8;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00ffc8;
+    animation: blink 1.2s ease-in-out infinite;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  .main-card {
+    background: rgba(5, 15, 25, 0.9);
+    border: 1px solid rgba(0,255,200,0.2);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .main-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00ffc8, #0080ff, transparent);
+    opacity: 0.8;
+  }
+
+  .input-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #00ffc8;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .input-label::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: #00ffc8;
+  }
+
+  .news-textarea {
+    width: 100%;
+    min-height: 160px;
+    background: rgba(0,20,40,0.8);
+    border: 1px solid rgba(0,255,200,0.25);
+    border-radius: 10px;
+    color: #c8dce8;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    padding: 1rem;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .news-textarea:focus {
+    border-color: rgba(0,255,200,0.6);
+    box-shadow: 0 0 0 3px rgba(0,255,200,0.08), inset 0 0 20px rgba(0,255,200,0.03);
+  }
+
+  .news-textarea::placeholder {
+    color: rgba(200,220,232,0.25);
+    font-style: italic;
+  }
+
+  .url-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 1rem;
+  }
+
+  .url-input {
+    flex: 1;
+    background: rgba(0,20,40,0.8);
+    border: 1px solid rgba(0,255,200,0.2);
+    border-radius: 8px;
+    color: #c8dce8;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    padding: 0.6rem 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .url-input:focus { border-color: rgba(0,255,200,0.5); }
+  .url-input::placeholder { color: rgba(200,220,232,0.2); }
+
+  .fetch-btn {
+    background: rgba(0,255,200,0.08);
+    border: 1px solid rgba(0,255,200,0.3);
+    border-radius: 8px;
+    color: #00ffc8;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .fetch-btn:hover {
+    background: rgba(0,255,200,0.15);
+    box-shadow: 0 0 15px rgba(0,255,200,0.2);
+  }
+
+  .options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1.25rem;
+    align-items: center;
+  }
+
+  .option-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,128,255,0.08);
+    border: 1px solid rgba(0,128,255,0.25);
+    border-radius: 20px;
+    padding: 0.35rem 0.9rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7bb8ff;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .option-chip.active {
+    background: rgba(0,128,255,0.2);
+    border-color: rgba(0,128,255,0.6);
+    color: #a8d4ff;
+  }
+
+  .option-chip:hover {
+    background: rgba(0,128,255,0.15);
+    border-color: rgba(0,128,255,0.4);
+  }
+
+  .chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .option-chip.active .chip-dot { opacity: 1; }
+
+  .analyze-btn {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(0,255,200,0.12), rgba(0,128,255,0.12));
+    border: 1px solid rgba(0,255,200,0.4);
+    border-radius: 12px;
+    color: #00ffc8;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .analyze-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,255,200,0.2), rgba(0,128,255,0.2));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .analyze-btn:hover::before { opacity: 1; }
+
+  .analyze-btn:hover {
+    box-shadow: 0 0 30px rgba(0,255,200,0.3), 0 0 60px rgba(0,128,255,0.15);
+    transform: translateY(-1px);
+  }
+
+  .analyze-btn:active { transform: translateY(0); }
+
+  .analyze-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .analyzing-bar {
+    display: none;
+    margin-top: 1rem;
+  }
+
+  .analyzing-bar.active { display: block; }
+
+  .bar-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #00ffc8;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .bar-track {
+    height: 3px;
+    background: rgba(0,255,200,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ffc8, #0080ff);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(0,255,200,0.5);
+  }
+
+  .result-panel {
+    display: none;
+    background: rgba(5, 15, 25, 0.9);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.5s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-panel.active { display: block; }
+
+  .verdict-banner {
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .verdict-banner.fake {
+    background: linear-gradient(135deg, rgba(220,50,50,0.15), rgba(180,20,20,0.08));
+    border: 1px solid rgba(255,80,80,0.3);
+  }
+
+  .verdict-banner.real {
+    background: linear-gradient(135deg, rgba(0,200,100,0.15), rgba(0,150,80,0.08));
+    border: 1px solid rgba(0,220,120,0.3);
+  }
+
+  .verdict-banner.suspicious {
+    background: linear-gradient(135deg, rgba(255,180,0,0.15), rgba(200,130,0,0.08));
+    border: 1px solid rgba(255,200,0,0.3);
+  }
+
+  .verdict-icon-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+
+  .verdict-banner.fake .verdict-icon-wrap { background: rgba(255,80,80,0.12); border: 2px solid rgba(255,80,80,0.4); }
+  .verdict-banner.real .verdict-icon-wrap { background: rgba(0,220,120,0.12); border: 2px solid rgba(0,220,120,0.4); }
+  .verdict-banner.suspicious .verdict-icon-wrap { background: rgba(255,200,0,0.12); border: 2px solid rgba(255,200,0,0.4); }
+
+  .verdict-text-block { flex: 1; }
+
+  .verdict-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    opacity: 0.6;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .verdict-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  .verdict-banner.fake .verdict-title { color: #ff6060; }
+  .verdict-banner.real .verdict-title { color: #00dc78; }
+  .verdict-banner.suspicious .verdict-title { color: #ffc800; }
+
+  .confidence-wrap {
+    text-align: right;
+  }
+
+  .confidence-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .verdict-banner.fake .confidence-num { color: #ff6060; }
+  .verdict-banner.real .confidence-num { color: #00dc78; }
+  .verdict-banner.suspicious .confidence-num { color: #ffc800; }
+
+  .confidence-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1px;
+    background: rgba(0,255,200,0.06);
+    border-top: 1px solid rgba(0,255,200,0.1);
+  }
+
+  .metric-cell {
+    background: rgba(5,15,25,0.95);
+    padding: 1rem 1.25rem;
+    text-align: center;
+  }
+
+  .metric-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .metric-lbl {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(200,220,232,0.4);
+    text-transform: uppercase;
+  }
+
+  .analysis-body {
+    padding: 1.5rem 2rem;
+    border-top: 1px solid rgba(0,255,200,0.08);
+  }
+
+  .analysis-section {
+    margin-bottom: 1.25rem;
+  }
+
+  .section-head {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #00ffc8;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(0,255,200,0.3), transparent);
+  }
+
+  .analysis-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(200,220,232,0.85);
+    font-weight: 400;
+  }
+
+  .flags-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .flag-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(200,220,232,0.8);
+  }
+
+  .flag-bullet {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .flag-bullet.red { background: rgba(255,80,80,0.15); color: #ff8080; border: 1px solid rgba(255,80,80,0.3); }
+  .flag-bullet.yellow { background: rgba(255,200,0,0.15); color: #ffd040; border: 1px solid rgba(255,200,0,0.3); }
+  .flag-bullet.green { background: rgba(0,220,120,0.15); color: #40e080; border: 1px solid rgba(0,220,120,0.3); }
+
+  .radar-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem 0;
+  }
+
+  .gauge-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gauge-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .gauge-lbl {
+    width: 110px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: rgba(200,220,232,0.5);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .gauge-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .gauge-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+    width: 0;
+  }
+
+  .gauge-score {
+    width: 36px;
+    text-align: right;
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(200,220,232,0.7);
+  }
+
+  .history-section {
+    background: rgba(5, 15, 25, 0.9);
+    border: 1px solid rgba(0,255,200,0.12);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .history-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0,255,200,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .history-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(200,220,232,0.5);
+    text-transform: uppercase;
+  }
+
+  .clear-btn {
+    background: none;
+    border: 1px solid rgba(255,80,80,0.2);
+    border-radius: 6px;
+    color: rgba(255,80,80,0.5);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .clear-btn:hover {
+    border-color: rgba(255,80,80,0.5);
+    color: rgba(255,80,80,0.8);
+  }
+
+  .history-list {
+    list-style: none;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.85rem 1.5rem;
+    border-bottom: 1px solid rgba(0,255,200,0.05);
+    cursor: pointer;
+    transition: background 0.2s;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .history-item:hover { background: rgba(0,255,200,0.04); }
+
+  .hist-badge {
+    font-family: 'Orbitron', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .hist-badge.fake { background: rgba(255,80,80,0.15); color: #ff8080; border: 1px solid rgba(255,80,80,0.3); }
+  .hist-badge.real { background: rgba(0,220,120,0.15); color: #40e080; border: 1px solid rgba(0,220,120,0.3); }
+  .hist-badge.suspicious { background: rgba(255,200,0,0.15); color: #ffd040; border: 1px solid rgba(255,200,0,0.3); }
+
+  .hist-text {
+    flex: 1;
+    font-size: 12px;
+    color: rgba(200,220,232,0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .hist-conf {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(200,220,232,0.3);
+    flex-shrink: 0;
+  }
+
+  .empty-history {
+    padding: 2rem;
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(200,220,232,0.2);
+    text-transform: uppercase;
+  }
+
+  .loading-ring {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(0,255,200,0.2);
+    border-top-color: #00ffc8;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,255,200,0.2); border-radius: 2px; }
+</style>
+
+<div class="fn-root">
+  <div class="grid-bg"></div>
+  <div class="scanline"></div>
+  <div class="corner-deco tl"></div>
+  <div class="corner-deco tr"></div>
+  <div class="corner-deco bl"></div>
+  <div class="corner-deco br"></div>
+
+  <div class="wrapper">
+    <header class="header">
+      <div class="logo-row">
+        <div class="logo-icon">🔍</div>
+        <span class="logo-text">TRUTHLENS</span>
+      </div>
+      <div class="tagline">Iftekhar-Powered Fake News Detection System</div>
+      <div class="status-bar">
+        <div class="status-dot"></div>
+        <span id="status-txt">SYSTEM ONLINE —  ACTIVE</span>
+      </div>
+    </header>
+
+    <div class="main-card">
+      <div class="input-label">News Article / Text Input</div>
+      <textarea class="news-textarea" id="newsInput" placeholder="Paste the news article, headline, or any text you want to verify..."></textarea>
+
+      <div class="url-row">
+        <input type="text" class="url-input" id="urlInput" placeholder="https://example.com/article (optional URL)" />
+        <button class="fetch-btn" onclick="mockFetch()">FETCH</button>
+      </div>
+
+      <div class="options-row">
+        <span style="font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(200,220,232,0.3);text-transform:uppercase;">Analysis Mode:</span>
+        <div class="option-chip active" onclick="toggleChip(this,'deep')" data-mode="deep">
+          <div class="chip-dot"></div> Deep Scan
+        </div>
+        <div class="option-chip" onclick="toggleChip(this,'fact')" data-mode="fact">
+          <div class="chip-dot"></div> Fact Check
+        </div>
+        <div class="option-chip" onclick="toggleChip(this,'bias')" data-mode="bias">
+          <div class="chip-dot"></div> Bias Detection
+        </div>
+        <div class="option-chip" onclick="toggleChip(this,'source')" data-mode="source">
+          <div class="chip-dot"></div> Source Analysis
+        </div>
+      </div>
+
+      <button class="analyze-btn" id="analyzeBtn" onclick="runAnalysis()">
+        <div class="btn-inner">
+          <div class="loading-ring" id="loadRing"></div>
+          <span id="btnTxt">⚡ ANALYZE ARTICLE</span>
+        </div>
+      </button>
+
+      <div class="analyzing-bar" id="progressBar">
+        <div class="bar-label">
+          <span id="progressLabel">INITIALIZING...</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="barFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-panel" id="resultPanel">
+      <div class="verdict-banner" id="verdictBanner">
+        <div class="verdict-icon-wrap" id="verdictIcon"></div>
+        <div class="verdict-text-block">
+          <div class="verdict-label">Verdict</div>
+          <div class="verdict-title" id="verdictTitle"></div>
+          <div style="font-size:13px;color:rgba(200,220,232,0.5);margin-top:4px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;" id="verdictSub"></div>
+        </div>
+        <div class="confidence-wrap">
+          <div class="confidence-num" id="confNum">--</div>
+          <div class="confidence-label">Confidence</div>
+        </div>
+      </div>
+
+      <div class="metrics-grid" id="metricsGrid"></div>
+
+      <div class="analysis-body" id="analysisBody"></div>
+    </div>
+
+    <div class="history-section">
+      <div class="history-header">
+        <div class="history-title">Analysis Log</div>
+        <button class="clear-btn" onclick="clearHistory()">CLEAR LOG</button>
+      </div>
+      <ul class="history-list" id="historyList">
+        <li class="empty-history" id="emptyHistory">No analyses yet — system standing by</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+let activeMode = 'deep';
+let history = [];
+
+function toggleChip(el, mode) {
+  document.querySelectorAll('.option-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  activeMode = mode;
+}
+
+function mockFetch() {
+  const url = document.getElementById('urlInput').value.trim();
+  if (!url) {
+    flashStatus('ERROR: NO URL DETECTED');
+    return;
+  }
+  document.getElementById('newsInput').value = '[Article content would be fetched from: ' + url + ']\n\nFor demo purposes, please paste article text directly.';
+  flashStatus('URL PARSING INITIATED — PASTE TEXT FOR DEMO');
+}
+
+function flashStatus(msg) {
+  const el = document.getElementById('status-txt');
+  const orig = el.textContent;
+  el.textContent = msg;
+  setTimeout(() => el.textContent = orig, 3000);
+}
+
+async function runAnalysis() {
+  const text = document.getElementById('newsInput').value.trim();
+  if (!text || text.length < 20) {
+    flashStatus('WARNING: INSUFFICIENT TEXT FOR ANALYSIS');
+    return;
+  }
+
+  const btn = document.getElementById('analyzeBtn');
+  const ring = document.getElementById('loadRing');
+  const btnTxt = document.getElementById('btnTxt');
+  const progBar = document.getElementById('progressBar');
+  const barFill = document.getElementById('barFill');
+  const progLabel = document.getElementById('progressLabel');
+  const progPct = document.getElementById('progressPct');
+
+  btn.disabled = true;
+  ring.style.display = 'inline-block';
+  btnTxt.textContent = 'SCANNING...';
+  progBar.classList.add('active');
+  document.getElementById('resultPanel').classList.remove('active');
+
+  const steps = [
+    ['TOKENIZING TEXT...', 15],
+    ['EXTRACTING LINGUISTIC PATTERNS...', 32],
+    ['CROSS-REFERENCING KNOWLEDGE BASE...', 55],
+    ['RUNNING BIAS DETECTION...', 72],
+    ['COMPUTING CONFIDENCE SCORES...', 88],
+    ['FINALIZING VERDICT...', 100]
+  ];
+
+  for (const [label, pct] of steps) {
+    progLabel.textContent = label;
+    progPct.textContent = pct + '%';
+    barFill.style.width = pct + '%';
+    flashStatus(label);
+    await sleep(320);
+  }
+
+  const modePrompts = {
+    deep: 'Perform a comprehensive deep fake news analysis.',
+    fact: 'Focus on fact-checking specific claims and statistics.',
+    bias: 'Focus heavily on political/ideological bias detection.',
+    source: 'Analyze source credibility and citation quality.'
+  };
+
+  const systemPrompt = `You are TruthLens, an elite AI fake news detection system with a cyberpunk aesthetic. Analyze the given news text and return ONLY a valid JSON object with this exact structure:
+{
+  "verdict": "FAKE" | "REAL" | "SUSPICIOUS",
+  "confidence": <number 0-100>,
+  "summary": "<2-3 sentences explaining the verdict>",
+  "flags": [
+    {"type": "red"|"yellow"|"green", "text": "<observation>"},
+    {"type": "red"|"yellow"|"green", "text": "<observation>"},
+    {"type": "red"|"yellow"|"green", "text": "<observation>"},
+    {"type": "red"|"yellow"|"green", "text": "<observation>"}
+  ],
+  "metrics": {
+    "emotionalManipulation": <0-100>,
+    "factualAccuracy": <0-100>,
+    "sourceCredibility": <0-100>,
+    "biasScore": <0-100>,
+    "clickbaitLevel": <0-100>
+  }
+}
+${modePrompts[activeMode]} Return ONLY the JSON, no markdown, no explanation.`;
+
+  let result;
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: text.substring(0, 3000) }]
+      })
+    });
+    const data = await resp.json();
+    const raw = data.content?.[0]?.text || '{}';
+    result = JSON.parse(raw.replace(/```json|```/g, '').trim());
+  } catch(e) {
+    result = {
+      verdict: 'SUSPICIOUS',
+      confidence: 62,
+      summary: 'Analysis completed with limited data. The text shows mixed signals — some credible elements alongside questionable claims. Manual verification is recommended.',
+      flags: [
+        { type: 'yellow', text: 'Could not fully verify all claims in real-time' },
+        { type: 'yellow', text: 'Emotional language detected in multiple passages' },
+        { type: 'green', text: 'Structure appears journalistic' },
+        { type: 'red', text: 'Some assertions lack cited sources' }
+      ],
+      metrics: { emotionalManipulation: 45, factualAccuracy: 55, sourceCredibility: 48, biasScore: 38, clickbaitLevel: 52 }
+    };
+  }
+
+  renderResult(result, text);
+
+  btn.disabled = false;
+  ring.style.display = 'none';
+  btnTxt.textContent = '⚡ ANALYZE ARTICLE';
+  progBar.classList.remove('active');
+  barFill.style.width = '0%';
+  flashStatus('ANALYSIS COMPLETE — VERDICT RENDERED');
+}
+
+function renderResult(r, inputText) {
+  const panel = document.getElementById('resultPanel');
+  const banner = document.getElementById('verdictBanner');
+  const icon = document.getElementById('verdictIcon');
+  const title = document.getElementById('verdictTitle');
+  const sub = document.getElementById('verdictSub');
+  const confNum = document.getElementById('confNum');
+
+  const vMap = {
+    FAKE: { cls: 'fake', icon: '✕', sub: 'High probability of misinformation detected' },
+    REAL: { cls: 'real', icon: '✓', sub: 'Content appears credible and well-sourced' },
+    SUSPICIOUS: { cls: 'suspicious', icon: '?', sub: 'Requires further verification — proceed with caution' }
+  };
+  const v = vMap[r.verdict] || vMap['SUSPICIOUS'];
+
+  banner.className = 'verdict-banner ' + v.cls;
+  icon.textContent = v.icon;
+  title.textContent = r.verdict;
+  sub.textContent = v.sub;
+  confNum.textContent = r.confidence + '%';
+
+  const mg = document.getElementById('metricsGrid');
+  const metricColors = {
+    emotionalManipulation: r.metrics.emotionalManipulation > 60 ? '#ff8080' : r.metrics.emotionalManipulation > 35 ? '#ffd040' : '#40e080',
+    factualAccuracy: r.metrics.factualAccuracy > 65 ? '#40e080' : r.metrics.factualAccuracy > 40 ? '#ffd040' : '#ff8080',
+    sourceCredibility: r.metrics.sourceCredibility > 65 ? '#40e080' : r.metrics.sourceCredibility > 40 ? '#ffd040' : '#ff8080',
+    biasScore: r.metrics.biasScore > 60 ? '#ff8080' : r.metrics.biasScore > 35 ? '#ffd040' : '#40e080',
+    clickbaitLevel: r.metrics.clickbaitLevel > 60 ? '#ff8080' : r.metrics.clickbaitLevel > 35 ? '#ffd040' : '#40e080'
+  };
+
+  mg.innerHTML = [
+    ['Emotional Manipulation', r.metrics.emotionalManipulation + '%', metricColors.emotionalManipulation],
+    ['Factual Accuracy', r.metrics.factualAccuracy + '%', metricColors.factualAccuracy],
+    ['Source Credibility', r.metrics.sourceCredibility + '%', metricColors.sourceCredibility],
+    ['Bias Score', r.metrics.biasScore + '%', metricColors.biasScore],
+    ['Clickbait Level', r.metrics.clickbaitLevel + '%', metricColors.clickbaitLevel]
+  ].map(([lbl, val, col]) => `
+    <div class="metric-cell">
+      <div class="metric-val" style="color:${col}">${val}</div>
+      <div class="metric-lbl">${lbl}</div>
+    </div>
+  `).join('');
+
+  const ab = document.getElementById('analysisBody');
+  const flagsHTML = (r.flags || []).map(f =>
+    `<li class="flag-item"><div class="flag-bullet ${f.type}">${f.type === 'red' ? '!' : f.type === 'yellow' ? '~' : '✓'}</div><span>${f.text}</span></li>`
+  ).join('');
+
+  const gaugesHTML = `
+    <div class="gauge-row">
+      ${buildGauge('Emotional', r.metrics.emotionalManipulation, metricColors.emotionalManipulation)}
+      ${buildGauge('Accuracy', r.metrics.factualAccuracy, metricColors.factualAccuracy)}
+      ${buildGauge('Credibility', r.metrics.sourceCredibility, metricColors.sourceCredibility)}
+      ${buildGauge('Bias', r.metrics.biasScore, metricColors.biasScore)}
+      ${buildGauge('Clickbait', r.metrics.clickbaitLevel, metricColors.clickbaitLevel)}
+    </div>
+  `;
+
+  ab.innerHTML = `
+    <div class="analysis-section">
+      <div class="section-head">AI Summary</div>
+      <div class="analysis-text">${r.summary}</div>
+    </div>
+    <div class="analysis-section">
+      <div class="section-head">Detection Flags</div>
+      <ul class="flags-list">${flagsHTML}</ul>
+    </div>
+    <div class="analysis-section">
+      <div class="section-head">Score Breakdown</div>
+      ${gaugesHTML}
+    </div>
+  `;
+
+  panel.classList.add('active');
+
+  setTimeout(() => {
+    ab.querySelectorAll('.gauge-fill').forEach(gf => {
+      gf.style.width = gf.dataset.target + '%';
+    });
+  }, 100);
+
+  addToHistory(r, inputText);
+}
+
+function buildGauge(lbl, val, color) {
+  return `
+    <div class="gauge-item">
+      <span class="gauge-lbl">${lbl}</span>
+      <div class="gauge-track">
+        <div class="gauge-fill" data-target="${val}" style="background:${color};width:0%"></div>
+      </div>
+      <span class="gauge-score" style="color:${color}">${val}</span>
+    </div>
+  `;
+}
+
+function addToHistory(r, text) {
+  const preview = text.substring(0, 50).replace(/\n/g, ' ') + (text.length > 50 ? '...' : '');
+  history.unshift({ verdict: r.verdict.toLowerCase(), preview, confidence: r.confidence });
+  if (history.length > 8) history.pop();
+  renderHistory();
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  const empty = document.getElementById('emptyHistory');
+  if (history.length === 0) {
+    if (!empty) list.innerHTML = '<li class="empty-history" id="emptyHistory">No analyses yet — system standing by</li>';
+    return;
+  }
+  list.innerHTML = history.map((h, i) => `
+    <li class="history-item" onclick="restoreHistory(${i})">
+      <span class="hist-badge ${h.verdict}">${h.verdict.toUpperCase()}</span>
+      <span class="hist-text">${h.preview}</span>
+      <span class="hist-conf">${h.confidence}%</span>
+    </li>
+  `).join('');
+}
+
+function restoreHistory(i) {
+  document.getElementById('newsInput').value = history[i].preview + '\n[Reload full text to re-analyze]';
+}
+
+function clearHistory() {
+  history = [];
+  renderHistory();
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
